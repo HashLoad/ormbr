@@ -67,12 +67,28 @@ var
   LColumn: TColumnMapping;
   LPrimaryKeyCols: TPrimaryKeyColumnsMapping;
   LPrimaryKey: TPrimaryKeyMapping;
+  LPKColumnName: String;
+  LPKColumns: String;
 begin
   FParams.Clear;
   LPrimaryKeyCols := TMappingExplorer
                      .GetMappingPrimaryKeyColumns(AObject.ClassType);
   if LPrimaryKeyCols = nil then
     raise Exception.Create(cMESSAGECOLUMNNOTFOUND);
+  if LPrimaryKeyCols.Columns.Count = 0 then
+  begin
+    LPrimaryKey := TMappingExplorer.GetMappingPrimaryKey(AObject.ClassType);
+    if LPrimaryKey = nil then
+      raise Exception.Create(cMESSAGEPKNOTFOUND);
+    for LPKColumnName in LPrimaryKey.Columns do
+    begin
+      if LPKColumns <> '' then
+        LPKColumns := LPKColumns + ', ';
+      LPKColumns := LPKColumns + LPKColumnName;
+    end;
+    raise Exception.Create(Format(cMESSAGEPKCOLUMNSNOTFOUND,
+      [AObject.ClassName, LPKColumns]));
+  end;
 
   for LColumn in LPrimaryKeyCols.Columns do
   begin

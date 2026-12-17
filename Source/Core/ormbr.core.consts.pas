@@ -34,6 +34,8 @@ uses
 const
   cENUMERATIONSTYPEERROR = 'Invalid type. Type enumerator supported [ftBoolean, ftInteger, ftFixedChar, ftString]';
   cMESSAGEPKNOTFOUND = 'PrimaryKey not found on your model!';
+  cMESSAGEPKCOLUMNSNOTFOUND = 'No PrimaryKey column found on your model [ %s ]. The column(s) declared in the [PrimaryKey] attribute [ %s ] do not match any [Column()] of the class. Check the [PrimaryKey] column names.';
+  cMESSAGEDELETEWITHOUTWHERE = 'Cannot generate DELETE without a WHERE clause. No PrimaryKey column was found for the model.';
   cMESSAGECOLUMNNOTFOUND = 'Nenhum atributo [Column()] foi definido nas propriedades da classe [ %s ]';
   cPROPERTYTYPES_1 = [tkUnknown,
                       tkInterface,

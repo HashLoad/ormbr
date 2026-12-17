@@ -40,6 +40,7 @@ uses
   TypInfo,
   Generics.Collections,
   // ORMBr
+  ormbr.core.consts,
   ormbr.criteria,
   ormbr.dml.interfaces,
   ormbr.dml.commands,
@@ -254,6 +255,8 @@ var
   LCriteria: ICriteria;
 begin
   Result := '';
+  if AParams.Count = 0 then
+    raise Exception.Create(cMESSAGEDELETEWITHOUTWHERE);
   LTable := TMappingExplorer.GetMappingTable(AObject.ClassType);
   LCriteria := CreateCriteria.Delete;
   LCriteria.From(LTable.Name);

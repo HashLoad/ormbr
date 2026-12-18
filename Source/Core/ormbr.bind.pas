@@ -877,7 +877,7 @@ begin
       begin
         if AField.Value = Null then
           Exit;
-        LProperty.SetValue(AObject, TValue.From<Variant>(AField.Value).AsType<Boolean>);
+        LProperty.SetValue(AObject, AField.AsBoolean);
       end;
   else
     raise Exception.Create(cENUMERATIONSTYPEERROR);
